@@ -1,0 +1,55 @@
+import java.util.ArrayList;
+
+class Student {
+    String name;
+    int id;
+    ArrayList<String> courses = new ArrayList<>();
+
+    // Constructor
+    Student(String name, int id) {
+        this.name = name;
+        this.id = id;
+    }
+
+    // Method to add a course
+    void addCourse(String course) {
+        courses.add(course);
+        System.out.println(course + " added for " + name);
+    }
+
+    // Method to drop a course
+    void dropCourse(String course) {
+        if (courses.contains(course)) {
+            courses.remove(course);
+            System.out.println(course + " dropped for " + name);
+        } else {
+            System.out.println(course + " is not enrolled by " + name);
+        }
+    }
+
+    // Display student details
+    void showDetails() {
+        System.out.println("\nStudent: " + name + " (ID: " + id + ")");
+        System.out.println("Enrolled Courses: " + courses);
+    }
+}
+
+// Main program
+public class StudentDemo {
+    public static void main(String[] args) {
+        // Create student
+        Student s1 = new Student("Kiruthika", 101);
+
+        // Add courses
+        s1.addCourse("Mathematics");
+        s1.addCourse("Physics");
+        s1.addCourse("Java Programming");
+
+        // Drop a course
+        s1.dropCourse("Physics");
+        s1.dropCourse("Biology");  // not enrolled
+
+        // Show details
+        s1.showDetails();
+    }
+}
